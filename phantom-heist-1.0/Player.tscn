@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb78xj6jmtr0g"]
+
+[ext_resource type="Texture2D" uid="uid://db5jscmc2wfcj" path="res://Picon.png" id="1_gu407"]
+[ext_resource type="Script" path="res://Player.gd" id="1_wkav6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xag35"]
+radius = 0.777778
+height = 3.11111
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(30, 3)
+scale = Vector2(13.5, 13.5)
+script = ExtResource("1_wkav6")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.740741, 0.148148)
+scale = Vector2(0.00599647, 0.00776014)
+texture = ExtResource("1_gu407")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("CapsuleShape2D_xag35")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0.703704, 0.111112)
+scale = Vector2(0.107407, 0.166667)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_Player_screen_exited"]
